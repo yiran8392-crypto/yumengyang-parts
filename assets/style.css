@@ -827,6 +827,10 @@ html[dir="rtl"] .lk b,html[dir="rtl"] .lkf{direction:ltr;text-align:right}
 .btn-share svg,.btn-copy svg{width:18px;height:18px;flex:0 0 auto;fill:currentColor}
 .btn-share{color:#0f8a4a}
 .btn-share:hover{background:#eefaf2;border-color:#9fe0b8}
+/* Facebook 分享（2026-12-03）：用品牌蓝，最后加的按钮 */
+.btn-fb{color:#1877f2}
+.btn-fb:hover{background:#eef4ff;border-color:#a9c2f0}
+html[dir="rtl"] .btn-fb svg{transform:none}
 .btn-copy:hover{background:#f7fafc;border-color:#b3c4d3}
 .btn-copy.ok{background:#eefaf2;border-color:#9fe0b8;color:#0f8a4a}
 .btn-share .sbt,.btn-copy .sbt{white-space:nowrap}

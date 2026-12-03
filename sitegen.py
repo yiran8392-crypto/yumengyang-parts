@@ -56,6 +56,10 @@ SHARE_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 
 COPY_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l5-5M8 13.2l-1.6 1.6a3.6 3.6 0 005 5'
              'l1.7-1.7M16 10.8l1.6-1.6a3.6 3.6 0 00-5-5l-1.7 1.7" fill="none" stroke="currentColor" '
              'stroke-width="1.9" stroke-linecap="round"/></svg>')
+# Facebook 分享用的 f 标（2026-12-03 加）：客户在型号页可以直接转进自己的 FB 群 / 时间线，
+# 走 sharer.php 由 FB 读本页 og 标签生成卡片，所以不用额外传文案。
+FB_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-8h2.7l.4-3H14V9.2c0-.9.3-1.5'
+           ' 1.6-1.5H17V5.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.6v3H10v8h4z"/></svg>')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG_FILE = os.path.join(HERE, "站点设置.txt")
@@ -211,7 +215,7 @@ def _asset_ver(path, base):
 
 
 ANALYTICS_V = "20261110b"   # 改 assets/analytics.js 之后把这个版本号一起改，浏览器才会重新拉
-CSS_V = "20261121a"          # 改 assets/style.css 之后改这里，等于给全站换个缓存键
+CSS_V = "20261203a"          # 改 assets/style.css 之后改这里，等于给全站换个缓存键
 I18N_V = _asset_ver(os.path.join(HERE, "assets", "i18n.js"), "20261120i18n4")
 
 
@@ -1191,15 +1195,23 @@ def share_payload(cfg, it, cat):
 
 
 def share_bar_html(cfg, it, cat):
-    """WhatsApp 分享 + 复制链接，两个小按钮，摆在原有 CTA 右边（同一条 flex 行，不另起一块）。"""
+    """WhatsApp 分享 + Facebook 分享 + 复制链接，摆在原有 CTA 右边（同一条 flex 行，不另起一块）。"""
     text, url, sku, oe, fit = share_payload(cfg, it, cat)
     href = "https://wa.me/?text=" + quote(text, safe="")
+    # 没配域名时 url 是相对路径，FB 分享出去会是坏链 —— 那种情况不渲染这个按钮
+    fb = ""
+    if url.startswith("http"):
+        fb = ('<a class="btn-share btn-fb js-fbshare" href="https://www.facebook.com/sharer/sharer.php?u=%s"'
+              ' target="_blank" rel="noopener nofollow" data-url="%s" title="Share on Facebook"'
+              ' aria-label="Share on Facebook">%s<span class="sbt">Share on Facebook</span></a>'
+              % (quote(url, safe=""), esc(url), FB_ICON))
     return """<div class="sharebar" data-sharebar>
   <a class="btn-share js-share" href="%s" target="_blank" rel="noopener nofollow"
      data-url="%s" data-sku="%s" data-oe="%s" data-fit="%s"
      title="Share on WhatsApp" aria-label="Share on WhatsApp">%s<span class="sbt">Share on WhatsApp</span></a>
+  %s
   <button type="button" class="btn-copy js-copy" data-url="%s" title="Copy link" aria-label="Copy link">%s<span class="sbt">Copy link</span></button>
-</div>""" % (esc(href), esc(url), esc(sku), esc(oe), esc(fit), SHARE_ICON, esc(url), COPY_ICON)
+</div>""" % (esc(href), esc(url), esc(sku), esc(oe), esc(fit), SHARE_ICON, fb, esc(url), COPY_ICON)
 
 
 def build_oe_canon(items):

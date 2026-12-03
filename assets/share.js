@@ -17,46 +17,55 @@
   var T = {
     en: {
       share: "Share on WhatsApp", copy: "Copy link", copied: "Copied!",
+      fbshare: "Share on Facebook",
       a: "Check this part: ", b: ". ", fits: "Fits ",
       c: "OE-grade replacement - price and MOQ on WhatsApp: "
     },
     zh: {
       share: "分享到 WhatsApp", copy: "复制链接", copied: "已复制！",
+      fbshare: "分享到 Facebook",
       a: "看这个件：", b: "。", fits: "适配 ",
       c: "OE 品质替代件，价格和起订量 WhatsApp 问我："
     },
     ar: {
       share: "مشاركة على واتساب", copy: "نسخ الرابط", copied: "تم النسخ!",
+      fbshare: "مشاركة على فيسبوك",
       a: "تحقق من هذه القطعة: ", b: ". ", fits: "تناسب ",
       c: "بديل بجودة OE - السعر والحد الأدنى للطلب على واتساب: "
     },
     ru: {
       share: "Поделиться в WhatsApp", copy: "Копировать ссылку", copied: "Скопировано!",
+      fbshare: "Поделиться в Facebook",
       a: "Проверьте эту деталь: ", b: ". ", fits: "Подходит на ",
       c: "Замена уровня OE - цена и минимальный заказ в WhatsApp: "
     },
     fr: {
       share: "Partager sur WhatsApp", copy: "Copier le lien", copied: "Copié !",
+      fbshare: "Partager sur Facebook",
       a: "Voir cette pièce : ", b: ". ", fits: "Compatible avec ",
       c: "Remplacement qualité OE — prix et MOQ sur WhatsApp : "
     },
     es: {
       share: "Compartir en WhatsApp", copy: "Copiar enlace", copied: "¡Copiado!",
+      fbshare: "Compartir en Facebook",
       a: "Mira esta pieza: ", b: ". ", fits: "Compatible con ",
       c: "Recambio calidad OE — precio y MOQ por WhatsApp: "
     },
     pt: {
       share: "Compartilhar no WhatsApp", copy: "Copiar link", copied: "Copiado!",
+      fbshare: "Compartilhar no Facebook",
       a: "Veja esta peça: ", b: ". ", fits: "Compatível com ",
       c: "Peça de reposição nível OE — preço e MOQ pelo WhatsApp: "
     },
     id: {
       share: "Bagikan ke WhatsApp", copy: "Salin tautan", copied: "Tersalin!",
+      fbshare: "Bagikan ke Facebook",
       a: "Lihat part ini: ", b: ". ", fits: "Cocok untuk ",
       c: "Part pengganti setara OE — harga dan MOQ via WhatsApp: "
     },
     fa: {
       share: "اشتراک در واتساپ", copy: "کپی لینک", copied: "کپی شد!",
+      fbshare: "اشتراک در فیسبوک",
       a: "این قطعه را ببینید: ", b: ". ", fits: "سازگار با ",
       c: "قطعه جایگزین در حد OE — قیمت و حداقل سفارش در واتساپ: "
     }
@@ -139,6 +148,14 @@
         c.setAttribute("aria-label", dict.copy);
         var cl = c.querySelector(".sbt");
         if (cl && !c.classList.contains("ok")) cl.textContent = dict.copy;
+      }
+      // Facebook 分享：href 由服务端按页面 URL 写好，这里只换按钮文字
+      var fb = bar.querySelector(".js-fbshare");
+      if (fb && dict.fbshare) {
+        fb.setAttribute("title", dict.fbshare);
+        fb.setAttribute("aria-label", dict.fbshare);
+        var fl = fb.querySelector(".sbt");
+        if (fl) fl.textContent = dict.fbshare;
       }
     }
   }
