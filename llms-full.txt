@@ -1,6 +1,6 @@
 # Guangzhou Yumengyang Auto Parts Co., Ltd. — complete catalogue
 #
-# 11,143 part numbers. One line per part:
+# 11,183 part numbers. One line per part:
 #   SKU | part type | OE number | cross-references | vehicle fitment | page URL
 # Cross-references are capped at 5, fitment at 3 groups; the page has the full lists.
 # Everything listed here is for wholesale — quotation on WhatsApp, not a webshop.
@@ -5649,7 +5649,7 @@
 - YM21-0003 | Fuel Pressure Regulator | OE - | - | Motorola Foton Wuling | https://yumengyangparts.com/c/wl21-0003.html
 - YM21-0004 | Fuel Pressure Regulator | OE - | - | Bosch Changan | https://yumengyangparts.com/c/wl21-0004.html
 
-## Fuel Pumps — 1,435 parts
+## Fuel Pumps — 1,475 parts
 # https://yumengyangparts.com/category/fuel-pumps.html
 - WL02-0627 | Fuel Pump | OE 01612218 / F01R00S524 | - | Geely Boyue 1.8T | https://yumengyangparts.com/c/01612218f01r00s524.html
 - YM02-0036 | Fuel Pump | OE 0228216001 | - | Buick Sail () | https://yumengyangparts.com/c/0228216001.html
@@ -6470,64 +6470,104 @@
 - YM01-0230 | Fuel Pump | OE 7.22156.50.0 | - | Mercedes-Benz S320 S500 | https://yumengyangparts.com/c/722156500.html
 - YM02-0037 | Fuel Pump | OE 700468140 | - | Peugeot Imported 206CC 607 Citroen Picasso | https://yumengyangparts.com/c/700468140.html
 - YM02-0037 | Fuel Pump | OE 700468140 / 1525.H8 | - | Peugeot 206 607 Citroen Picasso | https://yumengyangparts.com/c/7004681401525h8.html
-- YM02-0317 | Fuel Pump | OE 77020-02190 | - | Toyota Corolla EX 04-13 | https://yumengyangparts.com/c/77020-02190.html
+- YM02-0317 | Fuel Pump | OE 77020-02190 | BL-AG0700 | Toyota Corolla EX 04-13 | https://yumengyangparts.com/c/77020-02190.html
 - SL02-0317 | Fuel Pump | OE 77020-02190 / 77020-02060 | - | Toyota Corolla EX 04-13 Model | https://yumengyangparts.com/c/77020021907702002060-2.html
 - WL02-0317 | Fuel Pump | OE 77020-02190 / 77020-02060 | - | Toyota Corolla EX 04-13 Model | https://yumengyangparts.com/c/77020021907702002060.html
 - YM02-0335 | Fuel Pump | OE 77020-02620 | - | Toyota Corolla EX 14-15 Model | https://yumengyangparts.com/c/77020-02620.html
-- YM02-0332 | Fuel Pump | OE 77020-02870 | - | Toyota Verso | https://yumengyangparts.com/c/77020-02870.html
+- YM02-0904 | Fuel Pump | OE 77020-02820 | BL-AG1700 | Toyota Levin Hybrid | https://yumengyangparts.com/c/77020-02820.html
+- YM02-0332 | Fuel Pump | OE 77020-02870 | BL-AG0300 | Toyota Verso | https://yumengyangparts.com/c/77020-02870.html
 - YM02-0838 | Fuel Pump | OE 77020-02A30 | - | Toyota Corolla / Euro 6 | https://yumengyangparts.com/c/77020-02a30.html
 - WL02-0838 | Fuel Pump | OE 77020-02A30 / 77020-02C60 | - | Toyota Corolla 6 | https://yumengyangparts.com/c/7702002a307702002c60.html
-- YM02-0866 | Fuel Pump | OE 77020-02C00 | - | Toyota Corolla / 1.2T / Euro 6 | https://yumengyangparts.com/c/77020-02c00.html
+- YM02-0866 | Fuel Pump | OE 77020-02C00 | BL-AG2300 | Toyota Corolla / 1.2T / Euro 6 | https://yumengyangparts.com/c/77020-02c00.html
 - WL02-0866 | Fuel Pump | OE 77020-02C00 / 77020-02C30 | - | Toyota Corolla 1.2T 6 | https://yumengyangparts.com/c/7702002c007702002c30.html
+- YM02-0930 | Fuel Pump | OE 77020-02C21 | BL-AG5400 | Toyota Corolla E21 1.8 Hybrid (overseas) | https://yumengyangparts.com/c/77020-02c21.html
+- YM02-0909 | Fuel Pump | OE 77020-02C40 | 77020-02C10, BL-AG2500 | Toyota Levin Hybrid / Corolla Hybrid | https://yumengyangparts.com/c/77020-02c40.html
 - YM02-0197 | Fuel Pump | OE 77020-06090 | - | Toyota Camry Lexus ES240 | https://yumengyangparts.com/c/77020-06090.html
+- YM02-0902 | Fuel Pump | OE 77020-06220 | BL-AG0800 | Toyota Camry | https://yumengyangparts.com/c/77020-06220.html
+- YM02-0939 | Fuel Pump | OE 77020-06481 | BL-AG6300 | Toyota Camry / Avalon Hybrid | https://yumengyangparts.com/c/77020-06481.html
+- YM02-0919 | Fuel Pump | OE 77020-06720 | BL-AG4600 | Toyota Corolla | https://yumengyangparts.com/c/77020-06720.html
+- YM02-0918 | Fuel Pump | OE 77020-06730 | 77020-06740, BL-AG4500 | Toyota Camry Hybrid / Lexus ES300h | https://yumengyangparts.com/c/77020-06730.html
+- YM02-0916 | Fuel Pump | OE 77020-07080 | 77020-60481, 77020-33530, BL-AG4300 | Toyota Avalon 2.0 / Camry / Hybrid | https://yumengyangparts.com/c/77020-07080.html
+- YM02-0905 | Fuel Pump | OE 77020-07110 | BL-AG1900 | Toyota Avalon | https://yumengyangparts.com/c/77020-07110.html
 - YM02-0344 | Fuel Pump | OE 77020-08050 | - | Toyota | https://yumengyangparts.com/c/77020-08050.html
+- YM02-0912 | Fuel Pump | OE 77020-08100 | BL-AG2900 | Toyota Sienna | https://yumengyangparts.com/c/77020-08100.html
+- YM02-0920 | Fuel Pump | OE 77020-0A040 | BL-AG4800 | Toyota Corolla / Corolla Cross | https://yumengyangparts.com/c/77020-0a040.html
+- YM02-0908 | Fuel Pump | OE 77020-0A150 | 77020-0A160, 77020-26PLB, 77020-0A220, BL-AG2400 | Toyota Corolla / Frontlander / Levin 2.0L | https://yumengyangparts.com/c/77020-0a150.html
+- YM02-0937 | Fuel Pump | OE 77020-0A210 | BL-AG5100 | Toyota Corolla Cross / Frontlander | https://yumengyangparts.com/c/77020-0a210.html
 - SL02-77020-0C082 | Fuel Pump | OE 77020-0C082 | - | - | https://yumengyangparts.com/c/770200c082.html
 - SL02-77020-0C090 | Fuel Pump | OE 77020-0C090 | - | - | https://yumengyangparts.com/c/770200c090.html
+- YM02-0925 | Fuel Pump | OE 77020-0C160 | BL-AG4100 | Toyota Sequoia / Tundra | https://yumengyangparts.com/c/77020-0c160.html
 - YM02-0334 | Fuel Pump | OE 77020-0D010 | - | Toyota Vios FAW | https://yumengyangparts.com/c/77020-0d010.html
 - SL02-0334 | Fuel Pump | OE 77020-0D010 / 23221-02090 | - | Toyota Vios FAW 03-07 Model | https://yumengyangparts.com/c/770200d0102322102090-2.html
 - WL02-0334 | Fuel Pump | OE 77020-0D010 / 23221-02090 | - | Toyota Vios 03-07 Model | https://yumengyangparts.com/c/770200d0102322102090.html
 - YM02-0092 | Fuel Pump | OE 77020-0D030-B | - | FAW Geely King Kong Eagle | https://yumengyangparts.com/c/77020-0d030-b.html
 - YM02-0336 | Fuel Pump | OE 77020-0D040 | - | Toyota Vios Yaris 08-13 | https://yumengyangparts.com/c/77020-0d040.html
 - SL02-0336 | Fuel Pump | OE 77020-0D040 / 77020-0D070 / 77020-0D101 | - | Toyota Vios 08-13 Model Yaris | https://yumengyangparts.com/c/770200d040770200d070770200d101-2.html
-- WL02-0336 | Fuel Pump | OE 77020-0D040 / 77020-0D070 / 77020-0D101 | - | Toyota Vios Yaris 08-13 Model | https://yumengyangparts.com/c/770200d040770200d070770200d101.html
-- YM02-0346 | Fuel Pump | OE 77020-0D180 | - | Toyota Vios 14-17 Model | https://yumengyangparts.com/c/77020-0d180.html
+- WL02-0336 | Fuel Pump | OE 77020-0D040 / 77020-0D070 / 77020-0D101 | BL-AG0100 | Toyota Vios Yaris 08-13 Model | https://yumengyangparts.com/c/770200d040770200d070770200d101.html
+- YM02-0346 | Fuel Pump | OE 77020-0D180 | BL-AG0600 | Toyota Vios 14-17 Model | https://yumengyangparts.com/c/77020-0d180.html
 - WL02-0346 | Fuel Pump | OE 77020-0D180 77020-0D190 | - | Toyota Vios 14-17 Model | https://yumengyangparts.com/c/770200d180770200d190.html
-- YM02-0835 | Fuel Pump | OE 77020-0D380 | - | Toyota Vios / Vios FS / Euro 6 | https://yumengyangparts.com/c/77020-0d380.html
-- YM02-0316 | Fuel Pump | OE 77020-0E040 | - | Toyota Highlander Toyota Imported Highlander Lexus RX series | https://yumengyangparts.com/c/77020-0e040.html
+- YM02-0835 | Fuel Pump | OE 77020-0D380 | BL-AG3500 | Toyota Vios / Vios FS / Euro 6 | https://yumengyangparts.com/c/77020-0d380.html
+- YM02-0316 | Fuel Pump | OE 77020-0E040 | BL-AG1100 | Toyota Highlander Toyota Imported Highlander Lexus RX series | https://yumengyangparts.com/c/77020-0e040.html
 - SL02-0316 | Fuel Pump | OE 77020-0E040 / 77020-0E020 | - | Toyota Highlander Lexus RX350 | https://yumengyangparts.com/c/770200e040770200e020-2.html
 - WL02-0316 | Fuel Pump | OE 77020-0E040 / 77020-0E020 | - | Toyota Highlander Lexus RX350 | https://yumengyangparts.com/c/770200e040770200e020.html
+- YM02-0901 | Fuel Pump | OE 77020-0E050 | BL-AG0900 | Toyota Highlander | https://yumengyangparts.com/c/77020-0e050.html
 - YM02-0884 | Fuel Pump | OE 77020-0E120 | - | Toyota Highlander / Lexus RX200t / RX300 | https://yumengyangparts.com/c/77020-0e120.html
 - WL02-0884 | Fuel Pump | OE 77020-0E120 / 77020-48190 / 77020-48290 | - | Toyota Highlander Lexus RX200t RX300 | https://yumengyangparts.com/c/770200e12077020481907702048290.html
-- YM02-0887 | Fuel Pump | OE 77020-0E190 | - | Toyota Highlander / 21 | https://yumengyangparts.com/c/77020-0e190.html
+- YM02-0913 | Fuel Pump | OE 77020-0E150 | BL-AG3000 | Toyota Highlander AXUH7# / GSU7# | https://yumengyangparts.com/c/77020-0e150.html
+- YM02-0887 | Fuel Pump | OE 77020-0E190 | BL-AG1800, 77020-0E200 | Toyota Highlander / 21 | https://yumengyangparts.com/c/77020-0e190.html
 - WL02-0887 | Fuel Pump | OE 77020-0E190 / 77020-0E200 | - | Toyota Highlander 21 Model | https://yumengyangparts.com/c/770200e190770200e200.html
-- YM02-0337 | Fuel Pump | OE 77020-0N010 | - | Toyota Crown Reiz 14 front | https://yumengyangparts.com/c/77020-0n010.html
-- YM02-0345 | Fuel Pump | OE 77020-0R010 | - | Toyota RAV4 Toyota Imported RAV4 | https://yumengyangparts.com/c/77020-0r010.html
+- YM02-0936 | Fuel Pump | OE 77020-0E230 | BL-AG5200 | Toyota Crown / Crown Kluger | https://yumengyangparts.com/c/77020-0e230.html
+- YM02-0900 | Fuel Pump | OE 77020-0F062 | 77704-0F010, BL-AG0500 | Toyota Verso (E'Z) | https://yumengyangparts.com/c/77020-0f062.html
+- YM02-0337 | Fuel Pump | OE 77020-0N010 | BL-AG1000 | Toyota Crown Reiz 14 front | https://yumengyangparts.com/c/77020-0n010.html
+- YM02-0345 | Fuel Pump | OE 77020-0R010 | BL-AG0200 | Toyota RAV4 Toyota Imported RAV4 | https://yumengyangparts.com/c/77020-0r010.html
+- YM02-0907 | Fuel Pump | OE 77020-0R070 | BL-AG2200 | Toyota RAV4 | https://yumengyangparts.com/c/77020-0r070.html
+- YM02-0910 | Fuel Pump | OE 77020-0R090 | BL-AG2600 | Toyota RAV4 | https://yumengyangparts.com/c/77020-0r090.html
+- YM02-0911 | Fuel Pump | OE 77020-0R091 | BL-AG2700 | Toyota RAV4 / Harrier | https://yumengyangparts.com/c/77020-0r091.html
+- YM02-0933 | Fuel Pump | OE 77020-0R100 | BL-AG6100 | Toyota Wildlander | https://yumengyangparts.com/c/77020-0r100.html
+- YM02-0906 | Fuel Pump | OE 77020-0R120 | BL-AG2100 | Toyota RAV4 Hybrid | https://yumengyangparts.com/c/77020-0r120.html
+- YM02-0914 | Fuel Pump | OE 77020-0R140 | BL-AG3100 | Toyota Wildlander AXAP5# | https://yumengyangparts.com/c/77020-0r140.html
 - YM02-0331 | Fuel Pump | OE 77020-12610 | - | Toyota Corolla | https://yumengyangparts.com/c/77020-12610.html
 - WL02-0331 | Fuel Pump | OE 77020-12610 / 77704-02110 / 77020-21170 | - | Toyota Corolla | https://yumengyangparts.com/c/770201261077704021107702021170.html
 - SL02-0331 | Fuel Pump | OE 77020-12610 / 77704-02110 / 77020-21170 / 77020-12650 | - | Toyota Corolla | https://yumengyangparts.com/c/7702012610777040211077020211707702012650.html
-- YM02-0401 | Fuel Pump | OE 77020-21170 | 77020-02860 | Toyota Corolla / 1.2T | https://yumengyangparts.com/c/77020-21170.html
+- YM02-0928 | Fuel Pump | OE 77020-12A30 | BL-AG5300 | Toyota Corolla (overseas) | https://yumengyangparts.com/c/77020-12a30.html
+- YM02-0401 | Fuel Pump | OE 77020-21170 | 77020-02860, BL-AG0400 | Toyota Corolla / 1.2T | https://yumengyangparts.com/c/77020-21170.html
 - SL02-0401 | Fuel Pump | OE 77020-21170 77020-02860 | - | Toyota Corolla 1.2T | https://yumengyangparts.com/c/77020211707702002860-2.html
 - WL02-0401 | Fuel Pump | OE 77020-21170 77020-02860 | - | Toyota Corolla 1.2T | https://yumengyangparts.com/c/77020211707702002860.html
 - YM02-0318 | Fuel Pump | OE 77020-24030 | - | Toyota Imported | https://yumengyangparts.com/c/77020-24030.html
 - SL02-0318 | Fuel Pump | OE 77020-24030 / 77027-12010 | - | Toyota Camry XV30 XV40 | https://yumengyangparts.com/c/77020240307702712010-2.html
 - WL02-0318 | Fuel Pump | OE 77020-24030 / 77027-12010 | - | Toyota Camry 01-06 Model | https://yumengyangparts.com/c/77020240307702712010.html
 - YM02-0343 | Fuel Pump | OE 77020-26010 | - | Toyota Haise 2.7L 05-17 | https://yumengyangparts.com/c/77020-26010.html
-- YM02-0338 | Fuel Pump | OE 77020-35072 | - | Toyota Prado | https://yumengyangparts.com/c/77020-35072.html
+- YM02-0903 | Fuel Pump | OE 77020-28220 | BL-AG1200 | Toyota Previa ACR50 / Estima | https://yumengyangparts.com/c/77020-28220.html
+- YM02-0938 | Fuel Pump | OE 77020-33500 | BL-AG6200 | Toyota Camry | https://yumengyangparts.com/c/77020-33500.html
+- YM02-0917 | Fuel Pump | OE 77020-33501 | 77020-06551, 77020-06650, 77020-33480, BL-AG4400 | Toyota Camry | https://yumengyangparts.com/c/77020-33501.html
+- YM02-0338 | Fuel Pump | OE 77020-35072 | BL-AG1300 | Toyota Prado | https://yumengyangparts.com/c/77020-35072.html
 - SL02-0338 | Fuel Pump | OE 77020-35072 77020-60282 | - | Toyota Prado Old 2700 4000 GRJ120 | https://yumengyangparts.com/c/77020350727702060282.html
 - WL02-0338 | Fuel Pump | OE 77020-35072 77020-60282 77020-35070 | - | Toyota 4Runner | https://yumengyangparts.com/c/770203507277020602827702035070.html
+- YM02-0923 | Fuel Pump | OE 77020-35102 | BL-AG4000 | Lexus GX470 | https://yumengyangparts.com/c/77020-35102.html
+- YM02-0931 | Fuel Pump | OE 77020-42240 | BL-AG4900 | Toyota RAV4 / Harrier Hybrid | https://yumengyangparts.com/c/77020-42240.html
+- YM02-0932 | Fuel Pump | OE 77020-42260 | BL-AG6500 | Toyota RAV4 Hybrid (overseas) | https://yumengyangparts.com/c/77020-42260.html
 - WL02-W563 | Fuel Pump | OE 77020-48250 77020-48190 77020-48290 | - | Lexus RX300 2.0T | https://yumengyangparts.com/c/770204825077020481907702048290.html
 - YM02-0333 | Fuel Pump | OE 77020-58050 | - | Toyota Imported | https://yumengyangparts.com/c/77020-58050.html
 - WL02-0333 | Fuel Pump | OE 77020-58050 77020-58020 | - | Toyota | https://yumengyangparts.com/c/77020580507702058020.html
-- YM02-0340 | Fuel Pump | OE 77020-60212 | - | Toyota Prado | https://yumengyangparts.com/c/77020-60212.html
-- YM02-0454 | Fuel Pump | OE 77020-60392 | - | Toyota Land Cruiser / 12 front | https://yumengyangparts.com/c/77020-60392.html
+- YM02-0340 | Fuel Pump | OE 77020-60212 | BL-AG1400 | Toyota Prado | https://yumengyangparts.com/c/77020-60212.html
+- YM02-0927 | Fuel Pump | OE 77020-60341 | BL-AG3900 | Lexus LX570 | https://yumengyangparts.com/c/77020-60341.html
+- YM02-0454 | Fuel Pump | OE 77020-60392 | BL-AG3700 | Toyota Land Cruiser / 12 front | https://yumengyangparts.com/c/77020-60392.html
 - WL02-0454 | Fuel Pump | OE 77020-60392 / 77020-60372 / 77020-60402 | - | Toyota 12 Model Front | https://yumengyangparts.com/c/770206039277020603727702060402.html
 - SL02-0454 | Fuel Pump | OE 77020-60392 60372 60402 | - | Toyota 12 Model Front | https://yumengyangparts.com/c/77020603926037260402.html
-- YM02-0339 | Fuel Pump | OE 77020-60411 | - | Toyota Prado / Lexus GX400 | https://yumengyangparts.com/c/77020-60411.html
+- YM02-0339 | Fuel Pump | OE 77020-60411 | BL-AG1500, 77020-60610, 77020-60460 | Toyota Prado / Lexus GX400 | https://yumengyangparts.com/c/77020-60411.html
 - SL02-0339 | Fuel Pump | OE 77020-60411 60610 | - | Toyota Prado GRJ150 URJ150 GX460 | https://yumengyangparts.com/c/770206041160610-2.html
 - WL02-0339 | Fuel Pump | OE 77020-60411 60610 | - | Toyota Lexus GX400 | https://yumengyangparts.com/c/770206041160610.html
 - YM02-0342 | Fuel Pump | OE 77020-60430 | - | Toyota Prado GRJ150 | https://yumengyangparts.com/c/77020-60430.html
 - YM02-0341 | Fuel Pump | OE 77020-60440 | - | Toyota Prado New TRJ150 Toyota J15 | https://yumengyangparts.com/c/77020-60440.html
+- YM02-0926 | Fuel Pump | OE 77020-60441 | BL-AG3600 | Toyota Prado GRJ150 | https://yumengyangparts.com/c/77020-60441.html
 - YM02-0482 | Fuel Pump | OE 77020-60490 | - | Toyota Land Cruiser / 07-13 | https://yumengyangparts.com/c/77020-60490.html
+- YM02-0922 | Fuel Pump | OE 77020-60540 | BL-AG3800 | Toyota Prado | https://yumengyangparts.com/c/77020-60540.html
+- YM02-0924 | Fuel Pump | OE 77020-60610 | BL-AG4200 | Toyota Prado TRJ152 | https://yumengyangparts.com/c/77020-60610.html
+- YM02-0921 | Fuel Pump | OE 77020-60650 | BL-AG1600 | Toyota Land Cruiser FJ | https://yumengyangparts.com/c/77020-60650.html
+- YM02-0935 | Fuel Pump | OE 77020-76020 | BL-AG5900 | Lexus UX200 | https://yumengyangparts.com/c/77020-76020.html
+- YM02-0929 | Fuel Pump | OE 77020-F4030 | BL-AG5000 | Toyota Corolla / C-HR (overseas) | https://yumengyangparts.com/c/77020-f4030.html
+- YM02-0915 | Fuel Pump | OE 77020-F4080 | 77020-F4090, BL-AG3200 | Toyota C-HR / IZOA | https://yumengyangparts.com/c/77020-f4080.html
+- YM02-0934 | Fuel Pump | OE 77020-F4110 | BL-AG6000 | Toyota C-HR | https://yumengyangparts.com/c/77020-f4110.html
 - YM02-0424 | Fuel Pump | OE 77020-TEB00 | - | FAW N3 N5 N7 Weizhi V2 | https://yumengyangparts.com/c/77020-teb00.html
 - SL02-0424 | Fuel Pump | OE 77020-TEB00 1106100J77A | - | Xiali N3 N5 N7 V2 | https://yumengyangparts.com/c/77020teb001106100j77a-2.html
 - WL02-0424 | Fuel Pump | OE 77020-TEB00 1106100J77A | - | Xiali N3 N5 N7 V2 | https://yumengyangparts.com/c/77020teb001106100j77a.html

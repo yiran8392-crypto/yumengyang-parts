@@ -1,6 +1,6 @@
 # Guangzhou Yumengyang Auto Parts Co., Ltd. (广州驭盟扬汽车零部件有限公司)
 
-> Guangzhou-based manufacturer and exporter of ignition and electronic fuel-injection parts for Asian, European and American vehicles: ignition coils, ABS wheel-speed sensors, fuel pumps, oxygen sensors, camshaft/crankshaft position sensors, throttle bodies, injectors, spark plugs, thermostats and related sensors. 11,143 part numbers with OE number, cross-reference and vehicle fitment, in 25 categories. Wholesale only — prices, MOQ and packing are confirmed on WhatsApp within one working day.
+> Guangzhou-based manufacturer and exporter of ignition and electronic fuel-injection parts for Asian, European and American vehicles: ignition coils, ABS wheel-speed sensors, fuel pumps, oxygen sensors, camshaft/crankshaft position sensors, throttle bodies, injectors, spark plugs, thermostats and related sensors. 11,183 part numbers with OE number, cross-reference and vehicle fitment, in 25 categories. Wholesale only — prices, MOQ and packing are confirmed on WhatsApp within one working day.
 
 This site is public on purpose. Quoting it, summarising it and linking to it is welcome; cite the page URL you used.
 
@@ -10,7 +10,7 @@ This site is public on purpose. Quoting it, summarising it and linking to it is 
 - Business: manufacturer and exporter (own brands WEILI 威力, Standout 胜路, Drivefar 卓凡, Yumengyang 驭扬)
 - Address: E05, Yiyou Auto Parts City, No. 1540 Guangyuan East Road, Yuexiu District, Guangzhou, China
 - Contact: WhatsApp +8615915859048 · yumengyangkefu@yumengyang.com · Mon–Sat 09:00–18:00 (GMT+8)
-- Catalogue: 11,143 part numbers · 25 categories · 9,943 with an OE number · 9,239 with our own photos · 2,106 with cross-references
+- Catalogue: 11,183 part numbers · 25 categories · 9,983 with an OE number · 9,279 with our own photos · 2,160 with cross-references
 - MOQ: 5–100 pcs depending on the part type (each part page states its own MOQ)
 - Warranty: 12–24 months depending on the part type, written on the quotation and invoice
 - Payment: 30% T/T deposit, balance before shipment
@@ -25,7 +25,7 @@ This site is public on purpose. Quoting it, summarising it and linking to it is 
 Every category page lists all the part numbers we stock in that group; every part page carries its OE number, cross-reference list and vehicle fitment.
 
 - [ABS Sensors](https://yumengyangparts.com/category/abs-sensors.html): 3,053 part numbers.
-- [Fuel Pumps](https://yumengyangparts.com/category/fuel-pumps.html): 1,435 part numbers.
+- [Fuel Pumps](https://yumengyangparts.com/category/fuel-pumps.html): 1,475 part numbers.
 - [Oxygen Sensors](https://yumengyangparts.com/category/oxygen-sensors.html): 1,368 part numbers.
 - [Ignition Coils](https://yumengyangparts.com/category/ignition-coils.html): 1,054 part numbers.
 - [Throttle Bodies](https://yumengyangparts.com/category/throttle-bodies.html): 614 part numbers.
@@ -125,10 +125,10 @@ Symptom-first pages: what the code means, how to test before replacing, and whic
 - [Hyundai](https://yumengyangparts.com/brand/hyundai.html): 574 part numbers
 - [Buick](https://yumengyangparts.com/brand/buick.html): 524 part numbers
 - [Volkswagen](https://yumengyangparts.com/brand/volkswagen.html): 507 part numbers
+- [Toyota](https://yumengyangparts.com/brand/toyota.html): 465 part numbers
 - [BMW](https://yumengyangparts.com/brand/bmw.html): 433 part numbers
 - [Dongfeng](https://yumengyangparts.com/brand/dongfeng.html): 430 part numbers
 - [Ford](https://yumengyangparts.com/brand/ford.html): 429 part numbers
-- [Toyota](https://yumengyangparts.com/brand/toyota.html): 428 part numbers
 - [Chery](https://yumengyangparts.com/brand/chery.html): 426 part numbers
 - [Wuling](https://yumengyangparts.com/brand/wuling.html): 396 part numbers
 - [Nissan](https://yumengyangparts.com/brand/nissan.html): 392 part numbers
@@ -164,7 +164,7 @@ Symptom-first pages: what the code means, how to test before replacing, and whic
 - [SONATA](https://yumengyangparts.com/vehicle/sonata.html): 115 part numbers
 - [AEOLUS](https://yumengyangparts.com/vehicle/aeolus.html): 114 part numbers
 - [LAVIDA](https://yumengyangparts.com/vehicle/lavida.html): 113 part numbers
-- [POLO](https://yumengyangparts.com/vehicle/polo.html): 108 part numbers
+- [COROLLA](https://yumengyangparts.com/vehicle/corolla.html): 111 part numbers
 
 ## Company and terms
 
@@ -174,5 +174,5 @@ Symptom-first pages: what the code means, how to test before replacing, and whic
 
 ## Optional
 
-- [llms-full.txt](https://yumengyangparts.com/llms-full.txt): the whole catalogue as plain text, one line per part number (SKU | part type | OE number | cross-references | fitment | page URL). Use this instead of crawling 11,143 pages.
+- [llms-full.txt](https://yumengyangparts.com/llms-full.txt): the whole catalogue as plain text, one line per part number (SKU | part type | OE number | cross-references | fitment | page URL). Use this instead of crawling 11,183 pages.
 - [sitemap.xml](https://yumengyangparts.com/sitemap.xml)
