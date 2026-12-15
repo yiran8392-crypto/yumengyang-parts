@@ -43,6 +43,16 @@
     return { provider: p, arg: arg, raw: cfg };
   }
 
+  // 多个后端用英文逗号分隔，例如 goatcounter:yumengyang-parts,ga4:G-XXXXXXXX
+  function parseAll(cfg) {
+    var list = [];
+    String(cfg || "").split(",").forEach(function (part) {
+      var c = parse(part);
+      if (c.provider && c.provider !== "off") list.push(c);
+    });
+    return list.length ? list : [parse("off")];
+  }
+
   /* ------------------------------------------------------ 环境判断 / 开关 */
   var host = location.hostname || "";
   var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host) || location.protocol === "file:";
@@ -51,14 +61,20 @@
   try { optedOut = localStorage.getItem(LS_OFF) === "1"; } catch (e) { }
   var dnt = !forced && navigator.doNotTrack === "1";
 
-  var conf = parse(rawConfig());
-  var debug = /local|debug/.test(conf.raw) || /ymy_analytics=(local|debug)/.test(location.search);
+  var RAW = rawConfig();
+  var confList = parseAll(RAW);
+  var conf = confList[0];
+  var debug = /local|debug/.test(RAW) || /ymy_analytics=(local|debug)/.test(location.search);
   // 要不要把买家搜的词一起记下来（站点设置.txt 的「统计查询词=1」，默认不记）
   var Q_ON = !!document.querySelector('meta[name="ymy-analytics-q"]');
 
   /* --------------------------------------------------------- 本地调试缓冲 */
   // ?ymy_analytics=local 时：不发网络请求，事件进 window.__YMY_AEV，方便在控制台看
-  var LOCAL = conf.provider === "local" || conf.provider === "debug";
+  var LOCAL = confList.some(function (c) { return c.provider === "local" || c.provider === "debug"; });
+  // GA4 用 cookie：只有访客点了同意才加载和发送；GoatCounter 无 cookie，不受影响
+  var CONSENT_KEY = "ymy_ga4_consent";
+  var consent = "";
+  try { consent = localStorage.getItem(CONSENT_KEY) || ""; } catch (e) { }
   window.__YMY_AEV = window.__YMY_AEV || [];
 
   /* ------------------------------------------------------------ 工具函数 */
@@ -206,34 +222,48 @@
     /* 自建收集口：POST JSON 到自己的地址（Cloudflare Worker / 飞书 Webhook 都行） */
     custom: {
       init: function (arg) { return !!arg && !isLocal; },
-      send: function (d) {
+      send: function (d, arg) {
         try {
           var body = JSON.stringify({ v: VERSION, kind: d.kind, name: d.name, path: d.path,
             props: d.props || {}, lang: lang(), t: new Date().toISOString() });
-          if (navigator.sendBeacon) navigator.sendBeacon(conf.arg, body);
-          else fetch(conf.arg, { method: "POST", body: body, keepalive: true, mode: "no-cors" });
+          if (navigator.sendBeacon) navigator.sendBeacon(arg, body);
+          else fetch(arg, { method: "POST", body: body, keepalive: true, mode: "no-cors" });
         } catch (e) { }
         return true;
       }
     }
   };
 
-  var backend = PROVIDERS[conf.provider] || PROVIDERS.off;
+  var backends = confList.map(function (c) {
+    return { provider: c.provider, arg: c.arg, impl: PROVIDERS[c.provider] || PROVIDERS.off };
+  });
+  backends.forEach(function (b) { b.gated = b.provider === "ga4" && consent !== "granted"; });
+  function anyActive() {
+    return backends.some(function (b) { return b.impl !== PROVIDERS.off && !b.gated; });
+  }
+  function needsPage() {
+    return backends.some(function (b) {
+      return !b.gated && (b.provider === "ga4" || b.provider === "custom" || b.provider === "local" || b.provider === "debug");
+    });
+  }
 
   /* ----------------------------------------------------------------- 发送 */
   function emit(kind, name, props, path) {
     if (optedOut || dnt) return;
     var d = { kind: kind, name: name, props: props || {}, path: path || "" };
-    if (backend.send(d) === false && !LOCAL) {
-      // 后端脚本还没就绪（count.js 异步），排一次队重试
-      pending.push(d);
-    }
+    backends.forEach(function (b) {
+      if (b.gated) return;
+      if (b.impl.send(d, b.arg) === false && !LOCAL) {
+        // 后端脚本还没就绪（count.js 异步），按后排队重试
+        pending.push({ d: d, b: b });
+      }
+    });
   }
   var pending = [];
   function flush() {
     if (!pending.length) return;
     var left = [];
-    pending.forEach(function (d) { if (backend.send(d) === false) left.push(d); });
+    pending.forEach(function (item) { if (item.b.impl.send(item.d, item.b.arg) === false) left.push(item); });
     if (debug && left.length !== pending.length) {
       try { console.info("[ymy-analytics] 补发成功 " + (pending.length - left.length) + " 条，剩 " + left.length); } catch (e) { }
     }
@@ -243,7 +273,8 @@
   /* ----------------------------------------------------------------- 对外 */
   var YMY = {
     version: VERSION,
-    enabled: function () { return !optedOut && !dnt && backend !== PROVIDERS.off; },
+    enabled: function () { return !optedOut && !dnt && anyActive(); },
+    consent: function (granted) { applyConsent(!!granted); },
     track: function (name, props) {
       emit("event", String(name), props || {});
     },
@@ -265,7 +296,7 @@
 
   function autoTrack() {
     // 1) 页面浏览（GoatCounter 的 count.js 自己会发一次；这里只对 local / ga4 / custom 补发）
-    if (conf.provider === "ga4" || conf.provider === "custom" || LOCAL) {
+    if (needsPage()) {
       emit("page", "pageview", {});
     }
 
@@ -357,18 +388,77 @@
     window.addEventListener("load", function () { setTimeout(flush, 1200); });
   }
 
+  /* ------------------------------------------------------- GA4 同意管理 */
+  function initBackend(b) {
+    if (b.inited) return;
+    b.inited = true;
+    try { if (b.impl.init) b.impl.init(b.arg); } catch (e) { }
+  }
+  var CONSENT_TEXT = {
+    en: ["We use Google Analytics to understand how visitors use our site. It is loaded only with your consent.", "Accept", "Decline"],
+    zh: ["我们使用 Google Analytics 了解访客如何使用本站，只有在你同意后才会加载。", "同意", "拒绝"],
+    ar: ["نستخدم Google Analytics لفهم كيفية استخدام الزوار لموقعنا. لا يتم تحميله إلا بموافقتك.", "موافق", "رفض"],
+    ru: ["Мы используем Google Analytics, чтобы понимать, как посетители пользуются сайтом. Он загружается только с вашего согласия.", "Принять", "Отклонить"],
+    es: ["Usamos Google Analytics para entender cómo los visitantes usan nuestro sitio. Solo se carga con tu consentimiento.", "Aceptar", "Rechazar"],
+    pt: ["Usamos o Google Analytics para entender como os visitantes utilizam o nosso site. Só é carregado com o seu consentimento.", "Aceitar", "Recusar"],
+    fr: ["Nous utilisons Google Analytics pour comprendre comment les visiteurs utilisent notre site. Il n'est chargé qu'avec votre consentement.", "Accepter", "Refuser"],
+    id: ["Kami menggunakan Google Analytics untuk memahami cara pengunjung menggunakan situs kami. Ini hanya dimuat dengan persetujuan Anda.", "Terima", "Tolak"],
+    fa: ["ما از Google Analytics برای درک نحوه استفاده بازدیدکنندگان از سایت استفاده می‌کنیم. این ابزار تنها با رضایت شما بارگذاری می‌شود.", "می‌پذیرم", "رد می‌کنم"]
+  };
+  function hideConsentBar() {
+    var el = document.getElementById("ymy-consent");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  function showConsentBar() {
+    if (document.getElementById("ymy-consent")) return;
+    var l = String(lang() || "en").toLowerCase().slice(0, 2);
+    var t = CONSENT_TEXT[l] || CONSENT_TEXT.en;
+    var rtl = (l === "ar" || l === "fa");
+    var bar = document.createElement("div");
+    bar.id = "ymy-consent";
+    bar.setAttribute("role", "dialog");
+    bar.setAttribute("dir", rtl ? "rtl" : "ltr");
+    bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#fff;color:#1a1a1a;border-top:1px solid #d0d5dd;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;";
+    var span = document.createElement("span");
+    span.textContent = t[0];
+    span.style.cssText = "flex:1 1 320px;max-width:760px;";
+    var yes = document.createElement("button");
+    yes.type = "button"; yes.textContent = t[1];
+    yes.style.cssText = "padding:8px 18px;border:0;border-radius:6px;background:#0b6bcb;color:#fff;font:inherit;cursor:pointer;";
+    var no = document.createElement("button");
+    no.type = "button"; no.textContent = t[2];
+    no.style.cssText = "padding:8px 18px;border:1px solid #8a94a6;border-radius:6px;background:#fff;color:#1a1a1a;font:inherit;cursor:pointer;";
+    yes.addEventListener("click", function () { applyConsent(true); });
+    no.addEventListener("click", function () { applyConsent(false); });
+    bar.appendChild(span); bar.appendChild(yes); bar.appendChild(no);
+    (document.body || document.documentElement).appendChild(bar);
+  }
+  function applyConsent(granted) {
+    consent = granted ? "granted" : "denied";
+    try { localStorage.setItem(CONSENT_KEY, consent); } catch (e) { }
+    backends.forEach(function (b) {
+      if (b.provider !== "ga4") return;
+      b.gated = !granted;
+      if (granted) initBackend(b);
+    });
+    hideConsentBar();
+    if (granted && needsPage()) emit("page", "pageview", {});
+  }
+
   /* ------------------------------------------------------------------ 启动 */
   function start() {
     if (optedOut) return;
     if (dnt) return;
-    if (backend === PROVIDERS.off) return;
+    if (!backends.some(function (b) { return b.impl !== PROVIDERS.off; })) return;
     if (isLocal && !LOCAL && !forced) return;      // 本机预览不污染线上数据
-    try { if (backend.init) backend.init(conf.arg); } catch (e) { }
+    backends.forEach(function (b) { if (!b.gated) initBackend(b); });
     autoTrack();
+    if (backends.some(function (b) { return b.provider === "ga4" && b.gated && consent === ""; })) showConsentBar();
     // ?ymy_analytics=debug 时，控制台会自己报接线状态——统计不进数先看这里
     if (debug) {
       try {
-        console.info("[ymy-analytics] provider=" + conf.provider + " endpoint=" + (conf.arg || "-") +
+        console.info("[ymy-analytics] providers=" + backends.map(function (b) { return b.provider; }).join(",") +
+                     " endpoints=" + backends.map(function (b) { return b.arg || "-"; }).join(",") +
                      " local=" + isLocal + " dnt=" + dnt + " q=" + Q_ON);
         setTimeout(function () {
           var gc = window.goatcounter || {};

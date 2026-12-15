@@ -38,12 +38,15 @@ WhatsApp=8615915859048
 #                                    后台 https://yumengyang-parts.goatcounter.com
 #                                    注意：2026-11-13 发现原来的 site code「yumengyang」已被别人抢注
 #                                    （count 端点有响应但账号不是我们的，数据会进别人后台），已全站换成 -parts 版并全量替换了已生成的 HTML。
-#   ga4:G-XXXXXXXX                ← Google Analytics 4 的测量 ID（会有 cookie，欧盟访问按 GDPR 要同意框）
+#   ga4:G-XXXXXXXX                ← Google Analytics 4 的测量 ID（会有 cookie；已内置同意条：访客同意前不加载、不发送，GoatCounter 不受影响）
 #   umami:站点ID|https://cloud.umami.is
 #   plausible:parts.yumengyang.com
 #   custom:https://你的收集地址    ← 自建（Cloudflare Worker / 飞书 Webhook 都行），POST JSON
 #   off                           ← 明确关闭
 # 只想在本机验证埋点有没有生效：浏览器打开页面时加 ?ymy_analytics=local，事件会打印在控制台和 window.__YMY_AEV
+# 多个后端可以并存：用英文逗号分隔，例如 
+# 统计=goatcounter:yumengyang-parts,ga4:G-XXXXXXXX
+# （GA4 会写 cookie；如果只想要无 cookie 的统计，就别加 ga4 那一段）
 统计=goatcounter:yumengyang-parts
 
 # 要不要连"买家搜了什么"一起记（记的是型号/OE 号，不是人名）：
@@ -64,3 +67,4 @@ WhatsApp=8615915859048
 # 谷歌验证=
 # 必应验证=
 # 百度验证=
+

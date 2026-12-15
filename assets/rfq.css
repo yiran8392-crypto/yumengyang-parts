@@ -1,0 +1,85 @@
+/* 型号查询站 · 询价清单 / RFQ 组件样式（配合 assets/rfq.js）
+   独立文件，不动 style.css 的缓存键；改这里记得给引用它的页面换 rfq.js?v= */
+.rfq-root{--rfq-ink:#16232e;--rfq-line:#e2e8ee;--rfq-line2:#cfdae4}
+.rfq-root *{box-sizing:border-box}
+/* 组件里用 hidden 属性控制显示；.rfq-fab 等自带 display，必须让 hidden 优先 */
+.rfq-root [hidden]{display:none!important}
+
+/* 浮动按钮 */
+.rfq-fab{
+  position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+  min-height:50px;padding:0 18px;border:1px solid rgba(0,0,0,.08);border-radius:999px;
+  background:var(--ink,#16232e);color:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
+  box-shadow:0 8px 26px rgba(13,34,51,.28);transition:transform .16s ease,box-shadow .16s ease
+}
+.rfq-fab:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(13,34,51,.32)}
+.rfq-fab-i{font-size:17px;line-height:1}
+.rfq-fab-n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;
+  border-radius:999px;background:#25d366;color:#062b16;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.rfq-fab{right:12px;bottom:12px;padding:0 14px}}
+
+/* 遮罩 + 弹窗 */
+.rfq-scrim{position:fixed;inset:0;z-index:70;background:rgba(13,34,51,.46);backdrop-filter:blur(2px)}
+.rfq-modal{
+  position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(720px,calc(100vw - 28px));max-height:calc(100vh - 48px);overflow:auto;
+  background:#fff;border:1px solid var(--rfq-line);border-radius:16px;padding:20px 22px 18px;
+  box-shadow:0 24px 64px rgba(13,34,51,.28)
+}
+body.rfq-open{overflow:hidden}
+.rfq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rfq-head b{font-size:19px;color:var(--rfq-ink);letter-spacing:-.01em}
+.rfq-x{border:0;background:transparent;font-size:26px;line-height:1;color:#7b8fa1;cursor:pointer;padding:0 4px}
+.rfq-x:hover{color:var(--rfq-ink)}
+.rfq-sub{margin:6px 0 14px;font-size:13.5px;color:#5b7386;line-height:1.55}
+
+/* 清单 */
+.rfq-list{max-height:210px;overflow:auto;border:1px solid var(--rfq-line);border-radius:12px;padding:8px 10px;margin-bottom:14px}
+.rfq-empty{margin:8px 2px;font-size:13.5px;color:#7b8fa1}
+.rfq-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #edf2f6}
+.rfq-row:last-child{border-bottom:0}
+.rfq-sku{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;color:var(--rfq-ink);text-decoration:none;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rfq-sku[href]:hover{text-decoration:underline}
+.rfq-qty{width:88px;flex:0 0 auto;min-height:38px;padding:0 10px;border:1px solid var(--rfq-line2);border-radius:9px;
+  font:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.rfq-rm{flex:0 0 auto;width:32px;height:32px;border:1px solid var(--rfq-line2);border-radius:8px;background:#fff;
+  color:#8b9daa;font-size:17px;line-height:1;cursor:pointer}
+.rfq-rm:hover{color:#c0392b;border-color:#f0c3bd}
+
+/* 表单 */
+.rfq-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rfq-form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#5b7386}
+.rfq-form label.full{grid-column:1/-1}
+.rfq-form input,.rfq-form textarea{min-height:42px;padding:9px 12px;border:1px solid var(--rfq-line2);border-radius:10px;
+  font:inherit;font-size:14.5px;color:var(--rfq-ink);background:#fff}
+.rfq-form textarea{resize:vertical}
+.rfq-form input:focus,.rfq-form textarea:focus{outline:2px solid rgba(37,211,102,.45);outline-offset:1px;border-color:var(--wa,#25d366)}
+@media (max-width:600px){.rfq-form{grid-template-columns:1fr}}
+
+/* 按钮区 */
+.rfq-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.rfq-btns .btn-wa,.rfq-btns .btn-ghost{min-height:48px;font-size:15px;cursor:pointer}
+.rfq-copy{margin-left:auto;border:0;background:transparent;color:#5b7386;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.rfq-postbtn{background:#16232e;color:#fff;border-color:#16232e}
+.rfq-postbtn:hover{background:#22384a;border-color:#22384a}
+
+/* 状态 + 轻提示 */
+.rfq-status{margin-top:10px;font-size:13.5px;line-height:1.5;min-height:0}
+.rfq-status.ok{color:#0d7a3c}
+.rfq-status.bad{color:#b3261e}
+.rfq-status.busy{color:#5b7386}
+.rfq-toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);z-index:72;opacity:0;pointer-events:none;
+  background:#16232e;color:#fff;font-size:13.5px;padding:10px 16px;border-radius:999px;transition:opacity .18s,transform .18s;
+  box-shadow:0 10px 28px rgba(13,34,51,.3);max-width:calc(100vw - 32px);text-align:center}
+.rfq-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 页面上的「加入询价单」按钮 */
+.btn-rfq{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;
+  border:1px dashed #b3c4d3;border-radius:12px;background:#f7fafc;color:#2f465a;font:inherit;font-weight:600;
+  font-size:15px;cursor:pointer}
+.btn-rfq:hover{background:#eef4f8;border-color:#8fa8bb}
+.btn-rfq[data-on="1"]{border-style:solid;border-color:#25d366;background:#f0fdf5;color:#0d7a3c}
+html[dir="rtl"] .btn-rfq{direction:rtl}
+html[dir="rtl"] .rfq-fab{right:auto;left:20px}
+html[dir="rtl"] .rfq-copy{margin-left:0;margin-right:auto}

@@ -85,6 +85,11 @@ DEFAULT_CFG = {
     "analytics": "",
     # 是否把买家搜的词（型号/OE 号）一起记下来：1 = 记，空 = 不记
     "analytics_q": "",
+    # 询盘接口（站点设置.txt 的「询盘=」）：空 = 只走 WhatsApp / 邮件，不落库
+    #   formsubmit:kefu@yumengyang.com      FormSubmit，零账号，第一封提交会发确认邮件给这个地址
+    #   formspree:https://formspree.io/f/xx  Formspree 表单地址
+    #   worker:https://xxx.workers.dev/rfq   自建 Cloudflare Worker / 飞书 Webhook
+    "rfq": "",
     # 站长平台验证（填哪条就全站输出哪个 meta；不填 = 不输出，页面完全不变）
     #   谷歌验证=   Google Search Console 的「HTML 标记」那一串
     #   必应验证=   Bing Webmaster Tools 的 msvalidate.01
@@ -214,9 +219,12 @@ def _asset_ver(path, base):
         return base
 
 
-ANALYTICS_V = "20261110b"   # 改 assets/analytics.js 之后把这个版本号一起改，浏览器才会重新拉
+ANALYTICS_V = "20261215a"   # 改 assets/analytics.js 之后把这个版本号一起改，浏览器才会重新拉
 CSS_V = "20261203a"          # 改 assets/style.css 之后改这里，等于给全站换个缓存键
 I18N_V = _asset_ver(os.path.join(HERE, "assets", "i18n.js"), "20261120i18n4")
+# 询价清单组件（assets/rfq.js + rfq.css）：缓存键跟着文件内容走，改完不用手动改版本号
+RFQ_V = _asset_ver(os.path.join(HERE, "assets", "rfq.js"), "20261210rfq1")
+RFQ_CSS_V = _asset_ver(os.path.join(HERE, "assets", "rfq.css"), "20261210rfq1")
 
 
 # ------------------------------------------------------------------ 配置
@@ -241,6 +249,7 @@ def load_cfg():
             "统计": "analytics", "分析": "analytics", "统计代码": "analytics",
             "analytics": "analytics",
             "统计查询词": "analytics_q", "analytics_q": "analytics_q",
+            "询盘": "rfq", "询盘接口": "rfq", "询盘接收": "rfq", "表单接口": "rfq", "rfq": "rfq",
             "谷歌验证": "gsc", "google验证": "gsc", "gsc": "gsc",
             "google-site-verification": "gsc", "谷歌站长": "gsc",
             "必应验证": "bing", "bing验证": "bing", "bing": "bing",
@@ -667,6 +676,15 @@ def head_block(cfg, title, desc, canonical, og_image="", og_type="product", ld_l
         if (cfg.get("analytics_q") or "").strip() in ("1", "yes", "true", "on"):
             an += '\n<meta name="ymy-analytics-q" content="1">'
     an += '\n<script defer src="%sassets/analytics.js?v=%s"></script>' % (base, ANALYTICS_V)
+    # 询价清单：接口地址 + 联系人（WhatsApp / 邮箱）都塞进 meta，rfq.js 自己读
+    rfq_cfg = (cfg.get("rfq") or "").strip()
+    rfqm = '\n<meta name="ymy-rfq-wa" content="%s">' % esc(cfg.get("whatsapp") or "")
+    rfqm += '\n<meta name="ymy-rfq-mail" content="%s">' % esc(cfg.get("email") or "")
+    if rfq_cfg:
+        rfqm = ('\n<meta name="ymy-rfq" content="%s">' % esc(rfq_cfg)) + rfqm
+    rfq_assets = ('\n<link rel="stylesheet" href="%sassets/rfq.css?v=%s">'
+                  '\n<script defer src="%sassets/rfq.js?v=%s"></script>'
+                  % (base, RFQ_CSS_V, base, RFQ_V))
     # 站长平台验证 meta：填了哪个就出哪个，都没填就为空（页面与改动前逐字节一致）
     ver = ""
     for _key, _name in (("gsc", "google-site-verification"),
@@ -689,12 +707,13 @@ def head_block(cfg, title, desc, canonical, og_image="", og_type="product", ld_l
 <meta property="og:description" content="{desc}">{ogurl}{img}
 <meta name="twitter:card" content="summary_large_image">
 {favicon}
-<link rel="stylesheet" href="{base}assets/style.css?v={cssv}">
+<link rel="stylesheet" href="{base}assets/style.css?v={cssv}">{rfqassets}
 {langboot}
-<script defer src="{base}assets/i18n.js?v={i18nv}"></script>{an}{extra}{ld}
+<script defer src="{base}assets/i18n.js?v={i18nv}"></script>{an}{rfqmeta}{extra}{ld}
 </head>""".format(title=esc(title), desc=esc(desc), can=can, ogurl=ogurl, robots=robots,
                  ogtype=og_type, img=img, ld=ld, langboot=LANG_BOOT, favicon=FAVICON, base=base,
-                 an=an, extra=extra_scripts, cssv=CSS_V, i18nv=I18N_V, ver=ver)
+                 an=an, rfqmeta=rfqm, rfqassets=rfq_assets, extra=extra_scripts, cssv=CSS_V,
+                 i18nv=I18N_V, ver=ver)
 
 
 
@@ -1371,6 +1390,12 @@ def page_model(cfg, it, cat, related=None, canon_slug=None):
 
     price_block = model_price_html(it, cat)
 
+    # 「加入询价单」：把料号连同页面地址一起带出去，rfq.js 收进 localStorage，右下角浮条汇总
+    add_btn = ('<button type="button" class="btn-rfq" data-rfq-add data-sku="%s" data-oe="%s" '
+               'data-name="%s" data-url="../c/%s.html">Add to inquiry</button>'
+               % (esc(it["m"]), esc(it.get("oe") or ""), esc(("%s %s" % (one, primary)).strip()),
+                  esc(slug)))
+
     cta_text = ("Hi, please quote %s%s. Quantity: ____. Vehicle / year: ____. Ship to: ____."
                 % (it.get("m"), (" (OE %s)" % it["oe"]) if it.get("oe") else ""))
     big_cta = """<section class="pdp-cta">
@@ -1402,6 +1427,7 @@ def page_model(cfg, it, cat, related=None, canon_slug=None):
       </a>
       <a class="btn-ghost" href="../index.html?q=%s" data-i18n="btn_search_all" data-v-n="%s">Search all %s parts</a>
       %s
+      %s
     </div>
   </div>
 </div>
@@ -1417,7 +1443,7 @@ def page_model(cfg, it, cat, related=None, canon_slug=None):
        cat, esc(CAT_META[cat][1]), esc(one), esc(primary), esc(it["m"]),
        (" · <span data-i18n=\"spec_brand\">Brand</span> " + esc(it["b"])) if it.get("b") else "",
        spec_rows(it), price_block, esc(wa), quote(it.get("oe") or it["m"], safe=""),
-       total_txt, total_txt, share_bar_html(cfg, it, cat),
+       total_txt, total_txt, add_btn, share_bar_html(cfg, it, cat),
        terms, app_html, rel_html,
        esc(cfg["company_en"]), esc(it.get("b") or "WEILI"),
        esc(cfg["company_en"]), esc(it.get("b") or "WEILI"),
