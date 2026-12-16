@@ -74,6 +74,9 @@ def main():
         print("!! 型号数从 %d 掉到 %d，停下来，请用 data.js.bak-* 还原。" % (before, after))
         return 1
 
+    print("\n[1.2/4] 套用新版销售价（进价保留）…")
+    reapply_sales_prices()
+
     print("\n[1.5/4] 重新套用人工改过的价格 …")
     reapply_price_adjustments()
 
@@ -110,6 +113,23 @@ INTERNAL_CANDIDATES = [
 # 人工改价的记录目录：import_more 每次都会按源表重写价格，所以这边要再套一遍
 PRICE_ADJ_DIR = os.path.join(HERE, "内部价格-不发布", "价格调整记录")
 PRICE_ADJ_SCRIPT = os.path.join(os.path.dirname(HERE), "01-汽配业务", "_生成脚本", "应用价格调整.py")
+
+
+def reapply_sales_prices():
+    """import_more 会按旧归档表重写大目录/油泵的销售价；这里用新版销售价表再盖一遍。
+    新大目录只有一级/二级价、没有进价，所以本步骤只改销售价列，进价列保持原值。"""
+    import subprocess
+    script = os.path.join(HERE, "import_sales_prices.py")
+    if not os.path.exists(script):
+        print("   找不到 import_sales_prices.py，跳过。")
+        return
+    try:
+        r = subprocess.run([sys.executable, script, "--apply"], cwd=HERE, timeout=600)
+    except Exception as e:
+        print("   销售价套用出错（不影响站点继续生成）：%s" % e)
+        return
+    if r.returncode != 0:
+        print("   销售价套用返回 %d（不影响站点继续生成）。" % r.returncode)
 
 
 def reapply_price_adjustments():

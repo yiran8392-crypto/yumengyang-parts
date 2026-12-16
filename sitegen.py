@@ -1577,18 +1577,31 @@ def load_price_costs():
 
 
 def _model_cost(it):
-    """料号 → 进价。两处回退跟内部版一致：
-      1) 末尾 A/B/H（改良版/修订版）去掉基础号再查
-      2) 氧传感器料号 2026-11 统一加了 WL 前缀（10-BC001 → WL10-BC001），价格表里两种写法都有"""
-    code = it.get("m")
+    """料号 → 进价；多品牌前缀回退与 build_internal.code_variants 保持一致。
+
+    2026-11-20 起公开站料号改成多品牌（YM / WL / SL / TB / DF / NJ / YY …），
+    价格表仍常用 WL 写法或裸号。这里先查原样，再剥品牌前缀、加 WL 写法。
+    不再自行去掉末尾 A/B/C/H/Y 去套基础号——报价站就是这么算的，两边口径要一致。
+    """
+    code = (it.get("m") or "").strip().upper()
     k = _price_key(code)
     c = PRICE_COST.get(k)
-    if not c:
-        c = PRICE_COST.get(re.sub(r"[ABHCY]$", "", k))
-    if not c:
-        alt = re.sub(r"^WL", "", k) if k.startswith("WL") else ("WL" + k)
-        c = PRICE_COST.get(alt) or PRICE_COST.get(re.sub(r"[ABHCY]$", "", alt))
-    return c
+    if c:
+        return c
+    u = re.sub(r"[\s\u3000]+", "", code)           # 品牌前缀要在保留连字符的串上剥
+    bare = re.sub(r"^[A-Z]+(?=\d{2}-)", "", u)
+    cands = []
+    if bare != u:
+        cands.append(bare)
+    for x in [u] + cands:
+        cands.append("WL" + x)
+    for alt in dict.fromkeys(cands):
+        if not alt or alt == u:
+            continue
+        c = PRICE_COST.get(_price_key(alt))
+        if c:
+            return c
+    return None
 
 
 def model_price_html(it, cat):
